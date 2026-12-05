@@ -1,3 +1,30 @@
+function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (typeof window.syncThemeAssets === 'function') window.syncThemeAssets(theme);
+}
+
+function getSystemTheme() {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function initTheme() {
+    const savedTheme = sessionStorage.getItem('user-theme');
+    applyTheme(savedTheme || getSystemTheme());
+}
+
+function toggleTheme() {
+    const newTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(newTheme);
+    sessionStorage.setItem('user-theme', newTheme);
+}
+
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+    sessionStorage.removeItem('user-theme');
+    applyTheme(event.matches ? 'dark' : 'light');
+});
+
+document.addEventListener('DOMContentLoaded', initTheme);
+
 function toggleMenu(show) {
     const dropdown = document.getElementById('nav-dropdown');
     const toggleBtn = document.querySelector('.menu-toggle');
