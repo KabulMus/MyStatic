@@ -33,6 +33,22 @@ function toggleMenu(show) {
     if (toggleBtn) toggleBtn.classList.toggle('active', shouldShow);
 }
 
+document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('click', (event) => {
+        const dropdown = document.getElementById('nav-dropdown');
+        const toggleBtn = document.querySelector('.menu-toggle');
+        if (dropdown?.classList.contains('active') && !dropdown.contains(event.target) && !toggleBtn.contains(event.target)) {
+            toggleMenu(false);
+        }
+    }, true);
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            document.querySelectorAll('.modal-overlay').forEach((overlay) => window.toggleModal(overlay.id, false));
+        }
+    });
+});
+
 function showToast(message, isError = false) {
     const toast = document.getElementById('global-toast');
     if (!toast) return;
