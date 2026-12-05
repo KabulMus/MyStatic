@@ -6,6 +6,7 @@
   "description": "Shared site CSS, design tokens, chrome components and fonts for ethan929.com and blog.ethan929.com",
   "scripts": {
     "build": "node build.mjs",
-    "preview": "node build.mjs && node tools/serve.mjs"
+    "preview": "node build.mjs && node tools/serve.mjs",
+    "test": "node --test"
   }
 }
