@@ -43,6 +43,8 @@ for (const font of FONTS) {
 }
 
 const body = CSS_ORDER.map((file) => readFileSync(join(ROOT, 'src', file), 'utf8').trim()).join('\n\n');
+const siteJs = readFileSync(join(ROOT, 'src', 'site.js'));
+const jsHash = sha(siteJs);
 
 const banner =
 	`/*! ethan-static v${pkg.version} | shared tokens, chrome components and fonts\n` +
@@ -55,14 +57,20 @@ const cssHash = sha(Buffer.from(css, 'utf8'));
 
 mkdirSync(join(DIST, 's', cssHash), { recursive: true });
 writeFileSync(join(DIST, 's', cssHash, 'site.css'), css);
+mkdirSync(join(DIST, 's', jsHash), { recursive: true });
+writeFileSync(join(DIST, 's', jsHash, 'site.js'), siteJs);
 mkdirSync(join(DIST, 'v1'), { recursive: true });
 writeFileSync(join(DIST, 'v1', 'site.css'), css);
+writeFileSync(join(DIST, 'v1', 'site.js'), siteJs);
 
 const manifest = {
 	version: pkg.version,
 	cssHash,
 	cssPath: `/s/${cssHash}/site.css`,
 	alias: '/v1/site.css',
+	jsHash,
+	jsPath: `/s/${jsHash}/site.js`,
+	jsAlias: '/v1/site.js',
 	fontBase: FONT_BASE,
 	fonts: fontManifest,
 };
@@ -85,5 +93,6 @@ const kb = (css.length / 1024).toFixed(1);
 console.log(`ethan-static v${pkg.version}`);
 console.log(`  css   /s/${cssHash}/site.css  (${kb} KB)`);
 console.log(`  alias /v1/site.css`);
+console.log(`  js    /s/${jsHash}/site.js`);
 console.log(`  fonts ${fontManifest.map((f) => `${f.file} -> /f/${f.hash}/`).join(', ')}`);
 console.log(`  out   ${DIST}`);

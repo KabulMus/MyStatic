@@ -1,6 +1,6 @@
 # Ethan Static
 
-`www.ethan929.com` 与 `blog.ethan929.com` 的公共静态资源项目：设计令牌、导航、主题按钮、页脚、Toast 与字体。
+`www.ethan929.com` 与 `blog.ethan929.com` 的公共静态资源项目：设计令牌、导航、主题按钮、页脚、Toast、菜单逻辑与字体。
 
 ## 边界
 
@@ -14,6 +14,7 @@
 | `.theme-toggle-btn`、`.lang-toggle-btn`、双图标显隐 | `.back-home-btn`、按钮的具体位置 |
 | `footer p/a` 链接样式 | `footer` 容器宽度与间距 |
 | `.toast-notice` 全套 | — |
+| 菜单切换与 Toast 提示函数 | 主题、弹窗及各站页面逻辑 |
 | Musical ×4、Icons-Regular | GSF / Inter / JetBrains / Encode / 思源等**各自子集** |
 
 字体只共享逐字节相同的 5 个文件。其他字体虽然同族，但两站子集不同，不能共用同一 URL。
@@ -32,7 +33,9 @@ dist/
 ├─ index.html                 # 组件预览（令牌色板 / 导航 / 主题按钮 / Toast）
 ├─ manifest.json              # 版本、CSS 哈希、字体哈希
 ├─ s/<css-hash>/site.css      # 内容寻址，immutable
+├─ s/<js-hash>/site.js        # 内容寻址，immutable
 ├─ v1/site.css                # 稳定别名，短缓存
+├─ v1/site.js                 # 稳定别名，短缓存
 ├─ f/<font-hash>/*.woff2      # 内容寻址，immutable + CORS
 ├─ _headers
 └─ _redirects
@@ -63,11 +66,12 @@ curl -I https://static.ethan929.com/f/<hash>/Icons-Regular.woff2
 ## 两个站点如何消费
 
 - **CSS**：构建期把 `dist/v1/site.css` 同步为站点内的 `vendor/site.css`，并排在站点样式之前（见两站的 `npm run sync:static`）。
+- **JavaScript**：构建期把 `dist/v1/site.js` 同步为两站本地的 `site.js`，只抽取相同的菜单和 Toast 逻辑；主题、弹窗等站点差异仍留在各站。
 - **字体**：共享 CSS 里的 `@font-face` 直接引用 `static.ethan929.com` 的内容寻址 URL，两站不再各自托管这 5 个文件。
 
-修改公共样式或字体后的顺序：
+修改公共样式、脚本或字体后的顺序：
 
 1. 在 `MyStatic` 改源文件并 `npm run build`；
 2. 部署 `MyStatic`；
-3. 在两站分别执行 `npm run sync:static` 并提交生成的 `vendor/site.css`；
+3. 在两站分别执行 `npm run sync:static` 并提交生成的同步产物；
 4. 两站照常构建部署。
