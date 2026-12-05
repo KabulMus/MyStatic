@@ -76,5 +76,5 @@ curl -I https://static.ethan929.com/f/<hash>/Icons-Regular.woff2
 
 1. 在 `MyStatic` 改源文件并 `npm run build`；
 2. 部署 `MyStatic`；
-3. 在两站分别执行 `npm run sync:static` 并提交生成的同步产物；
-4. 两站照常构建部署。
+3. 在本地两站运行 `npm run build` 时会自动同步 `../MyStatic/dist`；也可单独运行 `npm run sync:static`；
+4. 提交两站生成的同步产物并照常部署。独立 CI 若未检出 `MyStatic`，会使用仓库里已提交的副本。
