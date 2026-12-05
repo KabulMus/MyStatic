@@ -1,0 +1,73 @@
+# Ethan Static
+
+`www.ethan929.com` 与 `blog.ethan929.com` 的公共静态资源项目：设计令牌、导航、主题按钮、页脚、Toast 与字体。
+
+## 边界
+
+**只放两站真正相同的部分。**
+
+| 公共层 | 留在各站 |
+|---|---|
+| 17 个设计令牌（亮/暗/跟随系统） | 站点专属令牌（分类色、代码工具栏、品牌色…） |
+| `*`、滚动条、表单继承、`::selection`、`.mobile-only/.desktop-only` | `html` / `body` / `code` 的字体与字号 |
+| `.nav-brand`、`.nav-links`、`.nav-dropdown`、`.menu-toggle`、分割线、激活态 | `.navbar` 定位、`.nav-container` 最大宽度 |
+| `.theme-toggle-btn`、`.lang-toggle-btn`、双图标显隐 | `.back-home-btn`、按钮的具体位置 |
+| `footer p/a` 链接样式 | `footer` 容器宽度与间距 |
+| `.toast-notice` 全套 | — |
+| Musical ×4、Icons-Regular | GSF / Inter / JetBrains / Encode / 思源等**各自子集** |
+
+字体只共享逐字节相同的 5 个文件。其他字体虽然同族，但两站子集不同，不能共用同一 URL。
+
+## 构建
+
+```bash
+npm run build      # 产出 dist/
+npm run preview    # 构建后在 http://localhost:4322/ 预览
+```
+
+产物：
+
+```text
+dist/
+├─ index.html                 # 组件预览（令牌色板 / 导航 / 主题按钮 / Toast）
+├─ manifest.json              # 版本、CSS 哈希、字体哈希
+├─ s/<css-hash>/site.css      # 内容寻址，immutable
+├─ v1/site.css                # 稳定别名，短缓存
+├─ f/<font-hash>/*.woff2      # 内容寻址，immutable + CORS
+├─ _headers
+└─ _redirects
+```
+
+`STATIC_FONT_BASE` 可覆盖字体基址（默认 `https://static.ethan929.com`），本地预览时可设为空串以使用相对路径：
+
+```powershell
+$env:STATIC_FONT_BASE=''; npm run build
+```
+
+## Cloudflare Pages
+
+- GitHub 仓库：`KabulMus/MyStatic`
+- Cloudflare Pages 项目名：`static`
+- Build command：`npm run build`
+- Build output directory：`dist`
+- 自定义域名：`static.ethan929.com`
+
+首次部署后，把 `_headers` 里的缓存与 CORS 规则在响应中核对一遍：
+
+```bash
+curl -I https://static.ethan929.com/f/<hash>/Icons-Regular.woff2
+```
+
+应看到 `access-control-allow-origin: *` 与 `cache-control: public, max-age=31536000, immutable`。
+
+## 两个站点如何消费
+
+- **CSS**：构建期把 `dist/v1/site.css` 同步为站点内的 `vendor/site.css`，并排在站点样式之前（见两站的 `npm run sync:static`）。
+- **字体**：共享 CSS 里的 `@font-face` 直接引用 `static.ethan929.com` 的内容寻址 URL，两站不再各自托管这 5 个文件。
+
+修改公共样式或字体后的顺序：
+
+1. 在 `MyStatic` 改源文件并 `npm run build`；
+2. 部署 `MyStatic`；
+3. 在两站分别执行 `npm run sync:static` 并提交生成的 `vendor/site.css`；
+4. 两站照常构建部署。

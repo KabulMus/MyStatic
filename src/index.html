@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width">
+	<title>Ethan Static v{{VERSION}} · 公共样式预览</title>
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e66c6'/%3E%3C/svg%3E">
+	<link rel="stylesheet" href="{{CSS_PATH}}">
+	<style>
+		body { max-width: 880px; margin: 0 auto; padding: 96px 20px 40px; }
+		section { margin: 32px 0; }
+		h1 { font-size: 1.6rem; margin-bottom: 4px; }
+		h2 { font-size: 1.05rem; margin: 24px 0 12px; color: var(--text-sub); }
+		code { font-family: ui-monospace, monospace; font-size: .85em; }
+		.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+		.swatch { border: 1px solid var(--item-border); border-radius: var(--card-radius); overflow: hidden; background: var(--card-bg); }
+		.swatch i { display: block; height: 48px; }
+		.swatch span { display: block; padding: 6px 10px; font-size: .72rem; color: var(--text-sub); }
+		.demo-nav { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px 18px; border-radius: var(--card-radius); background: var(--navbar-bg); border: 1px solid var(--item-border); }
+		.demo-card { border: 1px solid var(--item-border); border-radius: var(--card-radius); background: var(--card-bg); padding: 16px 18px; box-shadow: var(--card-shadow); }
+		.demo-card + .demo-card { margin-top: 12px; }
+		button.demo { border: 1px solid var(--item-border); background: var(--card-bg); color: var(--text-main); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+		.meta { color: var(--text-sub); font-size: .8rem; }
+		[hidden] { display: none !important; }
+	</style>
+</head>
+<body>
+	<h1>Ethan Static <span class="meta">v{{VERSION}}</span></h1>
+	<p class="meta">两站共用的令牌、导航、主题按钮、页脚与 Toast。文件：<code>{{CSS_PATH}}</code></p>
+
+	<section>
+		<h2>主题令牌</h2>
+		<div class="swatches">
+			<div class="swatch"><i style="background: var(--primary-blue)"></i><span>--primary-blue</span></div>
+			<div class="swatch"><i style="background: var(--primary-purple)"></i><span>--primary-purple</span></div>
+			<div class="swatch"><i style="background: var(--bg-light)"></i><span>--bg-light</span></div>
+			<div class="swatch"><i style="background: var(--card-bg)"></i><span>--card-bg</span></div>
+			<div class="swatch"><i style="background: var(--text-main)"></i><span>--text-main</span></div>
+			<div class="swatch"><i style="background: var(--text-sub)"></i><span>--text-sub</span></div>
+			<div class="swatch"><i style="background: var(--bg-doodle)"></i><span>--bg-doodle</span></div>
+			<div class="swatch"><i style="background: var(--selection-bg)"></i><span>--selection-bg</span></div>
+		</div>
+	</section>
+
+	<section>
+		<h2>共享导航组件</h2>
+		<div class="demo-nav">
+			<a class="nav-brand" href="#">
+				<span>Ethan</span>
+			</a>
+			<div class="nav-links desktop-only">
+				<a href="#" data-text="博客">博客</a>
+				<a href="#" data-text="文章" class="active">文章</a>
+				<span class="nav-divider" aria-hidden="true"></span>
+				<a href="#" data-text="搜索">搜索</a>
+			</div>
+			<button class="menu-toggle" type="button" aria-label="菜单">
+				<svg viewBox="0 0 48 48" fill="none"><path d="M7.94971 11.9497H39.9497"/><path d="M7.94971 23.9497H39.9497"/><path d="M7.94971 35.9497H39.9497"/></svg>
+			</button>
+		</div>
+		<div class="nav-dropdown" id="nav-dropdown">
+			<a href="#" onclick="toggleMenu(false)" data-text="博客">博客</a>
+			<a href="#" onclick="toggleMenu(false)" data-text="文章">文章</a>
+			<div class="dropdown-divider"></div>
+			<a href="#" onclick="toggleMenu(false)" data-text="搜索">搜索</a>
+		</div>
+	</section>
+
+	<section>
+		<h2>主题按钮 / Toast / 页脚</h2>
+		<div class="demo-card">
+			<p class="meta">主题按钮沿用了站点的双图标结构：</p>
+			<button class="theme-toggle-btn" type="button" onclick="toggleTheme()" aria-label="切换亮暗模式" style="position: static; margin-top: 12px;">
+				<span class="icon-sun">
+					<svg viewBox="0 0 48 48"><path d="M9.15 9.15l2.23 2.23M3 24h3.15M9.15 38.85l2.23-2.23M38.85 38.85l-2.23-2.23M45 24h-3.15M38.85 9.15l-2.23 2.23M24 3v3.15M24 45v-3.15"/><circle cx="24" cy="24" r="12"/></svg>
+				</span>
+				<span class="icon-moon">
+					<svg viewBox="0 0 48 48"><path d="M28.05 4.41A19.93 19.93 0 1 0 43.59 19.95 16 16 0 0 1 28.05 4.41Z"/></svg>
+				</span>
+			</button>
+			<button class="demo" type="button" onclick="showToast('共享 Toast 正常')" style="margin-left: 8px;">显示 Toast</button>
+			<button class="demo" type="button" onclick="showToast('这是一条错误提示', true)" style="margin-left: 8px;">错误 Toast</button>
+		</div>
+		<footer style="width: auto;">
+			<a href="#">技术与版权</a>
+			<p>© 2026 Ethan Shaw</p>
+			<p>Built with love for Charlie and you all</p>
+		</footer>
+	</section>
+
+	<div id="global-toast" class="toast-notice">
+		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+		<span></span>
+	</div>
+
+	<script>
+		function applyTheme(theme) {
+			document.documentElement.setAttribute('data-theme', theme);
+		}
+		function toggleTheme() {
+			applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+		}
+		function toggleMenu(show) {
+			const dropdown = document.getElementById('nav-dropdown');
+			const shouldShow = show === undefined ? !dropdown.classList.contains('active') : show;
+			dropdown.classList.toggle('active', shouldShow);
+		}
+		function showToast(message, isError) {
+			const toast = document.getElementById('global-toast');
+			const icon = toast.querySelector('svg');
+			const text = toast.querySelector('span');
+			text.innerText = message;
+			toast.style.borderColor = isError ? '#ef4444' : 'var(--primary-blue)';
+			icon.innerHTML = isError
+				? '<path d="M18 6L6 18M6 6l12 12" style="stroke: #ef4444"/>'
+				: '<path d="M20 6L9 17l-5-5" style="stroke: var(--primary-blue)"/>';
+			toast.classList.add('show');
+			setTimeout(() => toast.classList.remove('show'), 3000);
+		}
+	</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+/* --- 2. 共享基础复位 --- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;     /* Firefox */
+}
+
+/* 彻底隐藏所有滚动条，但保留滑动/滚动功能 */
+*::-webkit-scrollbar { display: none; } /* Chrome, Safari, Edge */
+
+/* 确保表单元素继承页面字体 */
+button, input, select, textarea { font-family: inherit; }
+
+/* --- 选中文字颜色 --- */
+::selection {
+    background: var(--selection-bg);
+}
+
+/* 图标字体（ligature） */
+icons {
+    font-family: 'Icons';
+    font-weight: 400;
+}
+
+/* --- 响应式显隐控制 --- */
+.mobile-only { display: none !important; }
+
+@media (max-width: 768px) {
+    .desktop-only { display: none !important; }
+    .mobile-only { display: flex !important; }
+}

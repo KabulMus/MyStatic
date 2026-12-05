@@ -1,0 +1,24 @@
+# Cloudflare Pages 响应头
+#
+# /s/<css-hash>/site.css 与 /f/<font-hash>/ 都是内容寻址，可以永久缓存；
+# /v1/site.css 是稳定别名，内容会随版本变化，只能短缓存。
+# 字体是跨域加载（CORS 模式），必须返回 Access-Control-Allow-Origin。
+
+/s/*
+	Cache-Control: public, max-age=31536000, immutable
+
+/f/*
+	Cache-Control: public, max-age=31536000, immutable
+	Access-Control-Allow-Origin: *
+
+/v1/*
+	Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/*.woff2
+	Access-Control-Allow-Origin: *
+
+/index.html
+	Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/manifest.json
+	Cache-Control: public, max-age=300, stale-while-revalidate=86400

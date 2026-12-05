@@ -1,0 +1,20 @@
+/* --- 5. 共享页脚 ---
+   footer 容器本身的宽度/间距两站不同，留在各自样式表。 */
+
+footer p {
+    color: var(--text-sub);
+    margin: 4px 0;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+footer a {
+    color: var(--primary-blue);
+    text-decoration: none;
+	border-bottom: 1.5px solid transparent;
+	transition: border-color 0.2s ease;
+}
+
+footer a:hover {
+    border-bottom-color: var(--primary-blue);
+}
