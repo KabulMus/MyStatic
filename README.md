@@ -15,6 +15,7 @@
 | `footer p/a` 链接样式 | `footer` 容器宽度与间距 |
 | `.toast-notice` 全套 | — |
 | 主题状态管理、菜单切换与 Toast 提示函数 | 赞赏码图片、弹窗及各站页面逻辑 |
+| 首帧主题初始化脚本 | 页面内容及站点专属文案 |
 | Musical ×4、Icons-Regular | GSF / Inter / JetBrains / Encode / 思源等**各自子集** |
 
 字体只共享逐字节相同的 5 个文件。其他字体虽然同族，但两站子集不同，不能共用同一 URL。
@@ -31,11 +32,13 @@ npm run preview    # 构建后在 http://localhost:4322/ 预览
 ```text
 dist/
 ├─ index.html                 # 组件预览（令牌色板 / 导航 / 主题按钮 / Toast）
-├─ manifest.json              # 版本、CSS 哈希、字体哈希
+├─ manifest.json              # 版本、资源哈希与路径、字体清单
 ├─ s/<css-hash>/site.css      # 内容寻址，immutable
 ├─ s/<js-hash>/site.js        # 内容寻址，immutable
+├─ s/<init-hash>/theme-init.js # 内容寻址，immutable
 ├─ v1/site.css                # 稳定别名，短缓存
 ├─ v1/site.js                 # 稳定别名，短缓存
+├─ v1/theme-init.js           # 稳定别名，短缓存
 ├─ f/<font-hash>/*.woff2      # 内容寻址，immutable + CORS
 ├─ _headers
 └─ _redirects
@@ -66,7 +69,7 @@ curl -I https://static.ethan929.com/f/<hash>/Icons-Regular.woff2
 ## 两个站点如何消费
 
 - **CSS**：构建期把 `dist/v1/site.css` 同步为站点内的 `vendor/site.css`，并排在站点样式之前（见两站的 `npm run sync:static`）。
-- **JavaScript**：构建期把 `dist/v1/site.js` 同步为两站本地的 `site.js`，抽取相同的主题状态、菜单和 Toast 逻辑；赞赏码图片、弹窗等站点差异仍留在各站。消费站可定义 `syncThemeAssets(theme)` 处理各自主题资源。
+- **JavaScript**：构建期把 `dist/v1/site.js` 同步为两站本地的 `site.js`，抽取相同的主题状态、菜单和 Toast 逻辑；赞赏码图片、弹窗等站点差异仍留在各站。消费站可定义 `syncThemeAssets(theme)` 处理各自主题资源。`theme-init.js` 同步后以内联方式放入 `<head>`，使主题在首次绘制前应用。
 - **字体**：共享 CSS 里的 `@font-face` 直接引用 `static.ethan929.com` 的内容寻址 URL，两站不再各自托管这 5 个文件。
 
 修改公共样式、脚本或字体后的顺序：
