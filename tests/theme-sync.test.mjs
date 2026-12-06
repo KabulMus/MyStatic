@@ -26,6 +26,9 @@ function createPage(hostname, cookies = new Map(), savedTheme = null) {
     const reducedMotionQuery = { matches: false };
     const document = {
         visibilityState: 'visible',
+        body: { appendChild: () => {} },
+        querySelector: () => null,
+        querySelectorAll: () => [],
         documentElement: {
             getAttribute: (name) => attributes.get(name) ?? null,
             setAttribute: (name, value) => attributes.set(name, value),
