@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { icons } from './src/icons.js';
 
 const ROOT = import.meta.dirname;
 const DIST = join(ROOT, 'dist');
@@ -47,6 +48,8 @@ const siteJs = readFileSync(join(ROOT, 'src', 'site.js'));
 const jsHash = sha(siteJs);
 const themeInit = readFileSync(join(ROOT, 'src', 'theme-init.js'));
 const themeInitHash = sha(themeInit);
+const iconsJson = Buffer.from(`${JSON.stringify(icons, null, 2)}\n`);
+const iconsHash = sha(iconsJson);
 
 const banner =
 	`/*! ethan-static v${pkg.version} | shared tokens, chrome components and fonts\n` +
@@ -63,6 +66,8 @@ mkdirSync(join(DIST, 's', jsHash), { recursive: true });
 writeFileSync(join(DIST, 's', jsHash, 'site.js'), siteJs);
 mkdirSync(join(DIST, 's', themeInitHash), { recursive: true });
 writeFileSync(join(DIST, 's', themeInitHash, 'theme-init.js'), themeInit);
+mkdirSync(join(DIST, 's', iconsHash), { recursive: true });
+writeFileSync(join(DIST, 's', iconsHash, 'icons.json'), iconsJson);
 mkdirSync(join(DIST, 'v1'), { recursive: true });
 writeFileSync(join(DIST, 'v1', 'site.css'), css);
 writeFileSync(join(DIST, 'v1', 'site.js'), siteJs);
@@ -79,6 +84,8 @@ const manifest = {
 	themeInitHash,
 	themeInitPath: `/s/${themeInitHash}/theme-init.js`,
 	themeInitAlias: '/v1/theme-init.js',
+	iconsHash,
+	iconsPath: `/s/${iconsHash}/icons.json`,
 	fontBase: FONT_BASE,
 	fonts: fontManifest,
 };
@@ -91,6 +98,10 @@ writeFileSync(
 		.replaceAll('{{VERSION}}', pkg.version)
 		.replaceAll('{{CSS_HASH}}', cssHash)
 		.replaceAll('{{CSS_PATH}}', `/s/${cssHash}/site.css`)
+		.replaceAll('{{ICON_GLOBE}}', icons.globe)
+		.replaceAll('{{ICON_MENU}}', icons.menu)
+		.replaceAll('{{ICON_SUN}}', icons.sun)
+		.replaceAll('{{ICON_MOON}}', icons.moon)
 );
 
 for (const file of ['_headers', '_redirects']) {
@@ -103,5 +114,6 @@ console.log(`  css   /s/${cssHash}/site.css  (${kb} KB)`);
 console.log(`  alias /v1/site.css`);
 console.log(`  js    /s/${jsHash}/site.js`);
 console.log(`  init  /s/${themeInitHash}/theme-init.js`);
+console.log(`  icons /s/${iconsHash}/icons.json`);
 console.log(`  fonts ${fontManifest.map((f) => `${f.file} -> /f/${f.hash}/`).join(', ')}`);
 console.log(`  out   ${DIST}`);

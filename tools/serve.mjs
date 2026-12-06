@@ -3,7 +3,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 
 const ROOT = join(import.meta.dirname, '..', 'dist');
-const PORT = Number(process.env.PORT ?? 4322);
+const PORT = Number(process.env.PORT ?? 5173);
 
 const TYPES = {
 	'.html': 'text/html; charset=utf-8',
@@ -30,4 +30,4 @@ createServer(async (req, res) => {
 		res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
 		res.end('Not found');
 	}
-}).listen(PORT, () => console.log(`shared preview: http://localhost:${PORT}/`));
+}).listen(PORT, '127.0.0.1', () => console.log(`shared preview: http://localhost:${PORT}/`));

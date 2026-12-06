@@ -11,7 +11,8 @@
 | 17 个设计令牌（亮/暗/跟随系统） | 站点专属令牌（分类色、代码工具栏、品牌色…） |
 | `*`、滚动条、表单继承、`::selection`、`.mobile-only/.desktop-only` | `html` / `body` / `code` 的字体与字号 |
 | `.nav-brand`、`.nav-links`、`.nav-dropdown`、`.menu-toggle`、分割线、激活态 | `.navbar` 定位、`.nav-container` 最大宽度 |
-| `.theme-toggle-btn`、`.lang-toggle-btn`、双图标显隐 | `.back-home-btn`、按钮的具体位置 |
+| `.theme-toggle-btn`、`.lang-toggle-btn`、太阳/月牙路径动画 | `.back-home-btn`、按钮的具体位置 |
+| 语言、主题、移动菜单按钮使用的 SVG 图标源 | 按钮 HTML、语言目标、无障碍标签 |
 | `footer p/a` 链接样式 | `footer` 容器宽度与间距 |
 | `.toast-notice` 全套 | — |
 | 跨子域主题偏好、菜单切换/收起、ESC 关闭弹窗与 Toast 提示 | 赞赏码图片、弹窗控制及各站页面逻辑 |
@@ -24,7 +25,7 @@
 
 ```bash
 npm run build      # 产出 dist/
-npm run preview    # 构建后在 http://localhost:4322/ 预览
+npm run preview    # 构建后在 http://localhost:5173/ 预览
 ```
 
 产物：
@@ -36,6 +37,7 @@ dist/
 ├─ s/<css-hash>/site.css      # 内容寻址，immutable
 ├─ s/<js-hash>/site.js        # 内容寻址，immutable
 ├─ s/<init-hash>/theme-init.js # 内容寻址，immutable
+├─ s/<icons-hash>/icons.json  # 共享内联 SVG 源码，供消费站构建时使用
 ├─ v1/site.css                # 稳定别名，短缓存
 ├─ v1/site.js                 # 稳定别名，短缓存
 ├─ v1/theme-init.js           # 稳定别名，短缓存
@@ -70,9 +72,10 @@ curl -I https://static.ethan929.com/f/<hash>/Icons-Regular.woff2
 
 - **CSS**：构建期把 `dist/v1/site.css` 同步为站点内的 `vendor/site.css`，并排在站点样式之前（见两站的 `npm run sync:static`）。
 - **JavaScript**：构建期把 `dist/v1/site.js` 同步为两站本地的 `site.js`，主题手动偏好通过 `Domain=ethan929.com` 的会话 Cookie 在 `www` 与 `blog` 子域间同步；首次绘制前的内联 `theme-init.js` 读取同一偏好，未手动选择时仍跟随系统。菜单与文档级交互（点击外部收起菜单、ESC 关闭弹窗）及 Toast 也由公共脚本处理；赞赏码图片、弹窗控制等站点差异仍留在各站。消费站可定义 `syncThemeAssets(theme)` 处理各自主题资源。
+- **按钮图标**：语言、主题（太阳/月亮）与移动菜单图标由 MyStatic 单一维护；构建期同步 SVG 源码并内联到站点模板，保留各站的按钮语义、语言目标与无障碍标签，不增加浏览器图标请求。
 - **字体**：共享 CSS 里的 `@font-face` 直接引用 `static.ethan929.com` 的内容寻址 URL，两站不再各自托管这 5 个文件。
 
-修改公共样式、脚本或字体后的顺序：
+修改公共样式、脚本、图标或字体后的顺序：
 
 1. 在 `MyStatic` 改源文件并 `npm run build`；
 2. 部署 `MyStatic`；

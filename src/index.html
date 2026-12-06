@@ -22,6 +22,11 @@
 		button.demo { border: 1px solid var(--item-border); background: var(--card-bg); color: var(--text-main); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
 		.meta { color: var(--text-sub); font-size: .8rem; }
 		[hidden] { display: none !important; }
+		.demo-nav .menu-toggle { display: flex; }
+		.demo-nav .nav-dropdown { top: calc(100% + 8px); right: 18px; }
+		@media (max-width: 600px) {
+			.demo-nav .nav-links { display: none; }
+		}
 	</style>
 </head>
 <body>
@@ -54,30 +59,28 @@
 				<span class="nav-divider" aria-hidden="true"></span>
 				<a href="#" data-text="搜索">搜索</a>
 			</div>
-			<button class="menu-toggle" type="button" aria-label="菜单">
-				<svg viewBox="0 0 48 48" fill="none"><path d="M7.94971 11.9497H39.9497"/><path d="M7.94971 23.9497H39.9497"/><path d="M7.94971 35.9497H39.9497"/></svg>
+			<button class="menu-toggle" type="button" aria-label="菜单" onclick="toggleMenu()">
+				{{ICON_MENU}}
 			</button>
-		</div>
-		<div class="nav-dropdown" id="nav-dropdown">
-			<a href="#" onclick="toggleMenu(false)" data-text="博客">博客</a>
-			<a href="#" onclick="toggleMenu(false)" data-text="文章">文章</a>
-			<div class="dropdown-divider"></div>
-			<a href="#" onclick="toggleMenu(false)" data-text="搜索">搜索</a>
+			<div class="nav-dropdown" id="nav-dropdown">
+				<a href="#" onclick="toggleMenu(false)" data-text="博客">博客</a>
+				<a href="#" onclick="toggleMenu(false)" data-text="文章">文章</a>
+				<div class="dropdown-divider"></div>
+				<a href="#" onclick="toggleMenu(false)" data-text="搜索">搜索</a>
+			</div>
 		</div>
 	</section>
 
 	<section>
 		<h2>主题按钮 / Toast / 页脚</h2>
 		<div class="demo-card">
-			<p class="meta">主题按钮沿用了站点的双图标结构：</p>
+			<p class="meta">主题按钮由太阳中心路径变形为月牙：</p>
 			<button class="theme-toggle-btn" type="button" onclick="toggleTheme()" aria-label="切换亮暗模式" style="position: static; margin-top: 12px;">
 				<span class="icon-sun">
-					<svg viewBox="0 0 48 48"><path d="M9.15 9.15l2.23 2.23M3 24h3.15M9.15 38.85l2.23-2.23M38.85 38.85l-2.23-2.23M45 24h-3.15M38.85 9.15l-2.23 2.23M24 3v3.15M24 45v-3.15"/><circle cx="24" cy="24" r="12"/></svg>
-				</span>
-				<span class="icon-moon">
-					<svg viewBox="0 0 48 48"><path d="M28.05 4.41A19.93 19.93 0 1 0 43.59 19.95 16 16 0 0 1 28.05 4.41Z"/></svg>
+					{{ICON_SUN}}
 				</span>
 			</button>
+			<a href="#" class="lang-toggle-btn" aria-label="切换语言">{{ICON_GLOBE}}</a>
 			<button class="demo" type="button" onclick="showToast('共享 Toast 正常')" style="margin-left: 8px;">显示 Toast</button>
 			<button class="demo" type="button" onclick="showToast('这是一条错误提示', true)" style="margin-left: 8px;">错误 Toast</button>
 		</div>
@@ -102,8 +105,10 @@
 		}
 		function toggleMenu(show) {
 			const dropdown = document.getElementById('nav-dropdown');
+			const toggleBtn = document.querySelector('.menu-toggle');
 			const shouldShow = show === undefined ? !dropdown.classList.contains('active') : show;
 			dropdown.classList.toggle('active', shouldShow);
+			if (toggleBtn) toggleBtn.classList.toggle('active', shouldShow);
 		}
 		function showToast(message, isError) {
 			const toast = document.getElementById('global-toast');

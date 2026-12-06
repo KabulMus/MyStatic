@@ -44,7 +44,7 @@
     stroke-width: 4;
     stroke-linecap: round;
     stroke-linejoin: round;
-	transition: color 0.2s ease, font-weight 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease;
+	transition: color 2s ease, font-weight 2s ease, stroke 2s ease, stroke-width 2s ease;
 }
 
 /* 触屏设备（无悬停能力）不启用按钮 hover，避免点击后样式残留/卡住 */
@@ -55,6 +55,46 @@
 .menu-toggle.active { color: var(--primary-blue); stroke-width: 6; }
 
 .menu-toggle svg { width: 24px; height: 24px; stroke: currentColor; }
+
+.menu-toggle .menu-line {
+    transition: d 2s cubic-bezier(.2, .8, .2, 1);
+}
+
+.menu-toggle .menu-line--middle {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 2s cubic-bezier(.2, .8, .2, 1);
+}
+
+.menu-toggle.active .menu-line--middle { transform: scaleX(0); }
+
+@supports (d: path("M0 0")) {
+    .menu-toggle.active .menu-line--top-left { d: path("M11.9497 11.9497L23.9497 23.9497"); }
+    .menu-toggle.active .menu-line--top-right { d: path("M23.9497 23.9497L35.9497 11.9497"); }
+    .menu-toggle.active .menu-line--bottom-left { d: path("M11.9497 35.9497L23.9497 23.9497"); }
+    .menu-toggle.active .menu-line--bottom-right { d: path("M23.9497 23.9497L35.9497 35.9497"); }
+}
+
+@supports not (d: path("M0 0")) {
+    .menu-toggle .menu-line--top-left,
+    .menu-toggle .menu-line--top-right,
+    .menu-toggle .menu-line--bottom-left,
+    .menu-toggle .menu-line--bottom-right {
+        transform-box: fill-box;
+        transform-origin: center;
+        transition: transform 2s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .menu-toggle.active .menu-line--top-left { transform: translate(1px, 3px) rotate(45deg) scaleX(1.06066); }
+    .menu-toggle.active .menu-line--top-right { transform: translate(-1px, 3px) rotate(-45deg) scaleX(1.06066); }
+    .menu-toggle.active .menu-line--bottom-left { transform: translate(1px, -3px) rotate(-45deg) scaleX(1.06066); }
+    .menu-toggle.active .menu-line--bottom-right { transform: translate(-1px, -3px) rotate(45deg) scaleX(1.06066); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-toggle .menu-line,
+    .menu-toggle .menu-line--middle { transition: none; }
+}
 
 .nav-links a {
 	text-decoration: none;
