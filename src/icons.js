@@ -5,11 +5,9 @@ export const icons = {
 		<path class="globe-latitude" d="M29.0209 43.3505C27.1468 41.4325 26.4721 39.6497 26.9969 38.0019C27.7841 35.5303 29.0826 35.6764 29.6488 34.1482C30.2149 32.6199 28.6156 30.4433 32.1643 28.5826C34.5301 27.3421 37.783 28.7794 41.9228 32.8944" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
 	</svg>`,
 	menu: `<svg class="site-icon site-icon--menu" width="24" height="24" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
-		<path class="menu-line menu-line--top-left" d="M7.94971 11.9497L23.9497 11.9497"/>
-		<path class="menu-line menu-line--top-right" d="M23.9497 11.9497L39.9497 11.9497"/>
+		<path class="menu-line menu-line--top" d="M7.94971 11.9497L39.9497 11.9497"/>
 		<path class="menu-line menu-line--middle" d="M7.94971 23.9497H39.9497"/>
-		<path class="menu-line menu-line--bottom-left" d="M7.94971 35.9497L23.9497 35.9497"/>
-		<path class="menu-line menu-line--bottom-right" d="M23.9497 35.9497L39.9497 35.9497"/>
+		<path class="menu-line menu-line--bottom" d="M7.94971 35.9497L39.9497 35.9497"/>
 	</svg>`,
 	sun: `<svg class="site-icon site-icon--sun" width="24" height="24" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
 		<path class="sun-ray sun-ray--nw" d="M9.15039 9.15088L11.3778 11.3783" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>

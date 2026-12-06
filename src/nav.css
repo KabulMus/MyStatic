@@ -69,26 +69,20 @@
 .menu-toggle.active .menu-line--middle { transform: scaleX(0); }
 
 @supports (d: path("M0 0")) {
-    .menu-toggle.active .menu-line--top-left { d: path("M11.9497 11.9497L23.9497 23.9497"); }
-    .menu-toggle.active .menu-line--top-right { d: path("M23.9497 23.9497L35.9497 11.9497"); }
-    .menu-toggle.active .menu-line--bottom-left { d: path("M11.9497 35.9497L23.9497 23.9497"); }
-    .menu-toggle.active .menu-line--bottom-right { d: path("M23.9497 23.9497L35.9497 35.9497"); }
+    .menu-toggle.active .menu-line--top { d: path("M11.9497 11.9497L35.9497 35.9497"); }
+    .menu-toggle.active .menu-line--bottom { d: path("M11.9497 35.9497L35.9497 11.9497"); }
 }
 
 @supports not (d: path("M0 0")) {
-    .menu-toggle .menu-line--top-left,
-    .menu-toggle .menu-line--top-right,
-    .menu-toggle .menu-line--bottom-left,
-    .menu-toggle .menu-line--bottom-right {
+    .menu-toggle .menu-line--top,
+    .menu-toggle .menu-line--bottom {
         transform-box: fill-box;
         transform-origin: center;
         transition: transform 500ms cubic-bezier(.2, .8, .2, 1);
     }
 
-    .menu-toggle.active .menu-line--top-left { transform: translate(1px, 3px) rotate(45deg) scaleX(1.06066); }
-    .menu-toggle.active .menu-line--top-right { transform: translate(-1px, 3px) rotate(-45deg) scaleX(1.06066); }
-    .menu-toggle.active .menu-line--bottom-left { transform: translate(1px, -3px) rotate(-45deg) scaleX(1.06066); }
-    .menu-toggle.active .menu-line--bottom-right { transform: translate(-1px, -3px) rotate(45deg) scaleX(1.06066); }
+    .menu-toggle.active .menu-line--top { transform: translateY(6px) rotate(45deg) scaleX(1.06066); }
+    .menu-toggle.active .menu-line--bottom { transform: translateY(-6px) rotate(-45deg) scaleX(1.06066); }
 }
 
 @media (prefers-reduced-motion: reduce) {
