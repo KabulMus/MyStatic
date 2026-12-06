@@ -44,7 +44,7 @@
     stroke-width: 4;
     stroke-linecap: round;
     stroke-linejoin: round;
-	transition: color 2s ease, font-weight 2s ease, stroke 2s ease, stroke-width 2s ease;
+	transition: color 500ms ease, font-weight 500ms ease, stroke 500ms ease, stroke-width 500ms ease;
 }
 
 /* 触屏设备（无悬停能力）不启用按钮 hover，避免点击后样式残留/卡住 */
@@ -57,13 +57,13 @@
 .menu-toggle svg { width: 24px; height: 24px; stroke: currentColor; }
 
 .menu-toggle .menu-line {
-    transition: d 2s cubic-bezier(.2, .8, .2, 1);
+    transition: d 500ms cubic-bezier(.2, .8, .2, 1);
 }
 
 .menu-toggle .menu-line--middle {
     transform-box: fill-box;
     transform-origin: center;
-    transition: transform 2s cubic-bezier(.2, .8, .2, 1);
+    transition: transform 500ms cubic-bezier(.2, .8, .2, 1);
 }
 
 .menu-toggle.active .menu-line--middle { transform: scaleX(0); }
@@ -82,7 +82,7 @@
     .menu-toggle .menu-line--bottom-right {
         transform-box: fill-box;
         transform-origin: center;
-        transition: transform 2s cubic-bezier(.2, .8, .2, 1);
+        transition: transform 500ms cubic-bezier(.2, .8, .2, 1);
     }
 
     .menu-toggle.active .menu-line--top-left { transform: translate(1px, 3px) rotate(45deg) scaleX(1.06066); }

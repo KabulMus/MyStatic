@@ -33,12 +33,12 @@
 .theme-toggle-btn .icon-moon { display: none; }
 
 .theme-toggle-btn .sun-ray {
-    transition: d 2s cubic-bezier(.4, 0, .2, 1), opacity 2s cubic-bezier(.4, 0, .2, 1);
+    transition: d 500ms cubic-bezier(.4, 0, .2, 1), opacity 500ms cubic-bezier(.4, 0, .2, 1);
 }
 
 .theme-toggle-btn .sun-disc-ring,
 .theme-toggle-btn .sun-disc-notch {
-    transition: d 2s cubic-bezier(.4, 0, .2, 1);
+    transition: d 500ms cubic-bezier(.4, 0, .2, 1);
 }
 
 :root:not([data-theme='dark']) .theme-toggle-btn .sun-ray {
