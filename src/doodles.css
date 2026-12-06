@@ -1,0 +1,33 @@
+/* --- Shared document-scrolling background doodles --- */
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+body::before,
+body::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--bg-doodle);
+    background-repeat: repeat;
+}
+
+body::before {
+    -webkit-mask: url('__inline-svg:bg-doodle-a.svg') 0 0 / 1680px 1360px repeat;
+    mask: url('__inline-svg:bg-doodle-a.svg') 0 0 / 1680px 1360px repeat;
+}
+
+body::after {
+    -webkit-mask: url('__inline-svg:bg-doodle-b.svg') 190px 110px / 1120px 920px repeat;
+    mask: url('__inline-svg:bg-doodle-b.svg') 190px 110px / 1120px 920px repeat;
+}
+
+@media print {
+    body::before,
+    body::after {
+        display: none;
+    }
+}

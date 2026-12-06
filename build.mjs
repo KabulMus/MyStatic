@@ -8,7 +8,7 @@ const DIST = join(ROOT, 'dist');
 const FONT_BASE = (process.env.STATIC_FONT_BASE ?? 'https://static.ethan929.com').replace(/\/+$/, '');
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 
-const CSS_ORDER = ['tokens.css', 'reset.css', 'nav.css', 'controls.css', 'footer.css', 'toast.css'];
+const CSS_ORDER = ['tokens.css', 'reset.css', 'doodles.css', 'nav.css', 'controls.css', 'footer.css', 'toast.css'];
 
 const FONTS = [
 	{ dir: 'musical', file: 'Musical-Light.woff2', family: 'Musical', weight: '300', display: 'swap' },
@@ -43,7 +43,15 @@ for (const font of FONTS) {
 	);
 }
 
-const body = CSS_ORDER.map((file) => readFileSync(join(ROOT, 'src', file), 'utf8').trim()).join('\n\n');
+const body = CSS_ORDER.map((file) => readFileSync(join(ROOT, 'src', file), 'utf8').trim()).join('\n\n')
+	.replace(/url\((['"]?)__inline-svg:([\w.-]+)\1\)/g, (_match, _quote, file) => {
+		const svg = readFileSync(join(ROOT, 'src', 'assets', file), 'utf8')
+			.replace(/<!--[\s\S]*?-->/g, '')
+			.replace(/>\s+</g, '><')
+			.replace(/\s+/g, ' ')
+			.trim();
+		return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+	});
 const siteJs = readFileSync(join(ROOT, 'src', 'site.js'));
 const jsHash = sha(siteJs);
 const themeInit = readFileSync(join(ROOT, 'src', 'theme-init.js'));
