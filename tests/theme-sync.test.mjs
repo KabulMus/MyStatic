@@ -16,16 +16,20 @@ function createPage(hostname, cookies = new Map(), savedTheme = null) {
     const cookieWrites = [];
     const attributes = new Map();
     const mediaListeners = [];
+    const animationFrames = [];
     const mediaQuery = {
         matches: false,
         addEventListener: (type, listener) => {
             if (type === 'change') mediaListeners.push(listener);
         },
     };
+    const reducedMotionQuery = { matches: false };
     const document = {
+        visibilityState: 'visible',
         documentElement: {
             getAttribute: (name) => attributes.get(name) ?? null,
             setAttribute: (name, value) => attributes.set(name, value),
+            removeAttribute: (name) => attributes.delete(name),
         },
         addEventListener: (name, listener) => {
             if (!listeners.has(name)) listeners.set(name, []);
@@ -50,21 +54,31 @@ function createPage(hostname, cookies = new Map(), savedTheme = null) {
 
     const window = {
         location: { hostname, protocol: 'https:' },
-        matchMedia: () => mediaQuery,
+        matchMedia: (query) => query.includes('prefers-reduced-motion') ? reducedMotionQuery : mediaQuery,
+        visualViewport: { scale: 1 },
     };
     const sessionStorage = {
         getItem: (key) => storage.get(key) ?? null,
         setItem: (key, value) => storage.set(key, value),
         removeItem: (key) => storage.delete(key),
     };
-    const context = vm.createContext({ window, document, sessionStorage });
+    const context = vm.createContext({
+        window,
+        document,
+        sessionStorage,
+        requestAnimationFrame: (callback) => animationFrames.push(callback),
+    });
     return {
         context,
         attributes,
         cookies,
         cookieWrites,
         mediaListeners,
+        reducedMotionQuery,
         storage,
+        flushAnimationFrame() {
+            for (const callback of animationFrames.splice(0)) callback();
+        },
         dispatchDOMContentLoaded() {
             for (const listener of listeners.get('DOMContentLoaded') ?? []) listener();
         },
@@ -135,4 +149,52 @@ test('local development keeps using sessionStorage without setting a domain cook
     assert.equal(page.storage.get('user-theme'), 'light');
     assert.equal(cookies.size, 0);
     assert.equal(page.cookieWrites.length, 0);
+});
+
+test('theme switching suppresses page transitions for one frame', () => {
+    const page = createPage('localhost');
+    vm.runInContext(themeInitSource, page.context);
+    vm.runInContext(siteSource, page.context);
+
+    vm.runInContext('toggleTheme()', page.context);
+    assert.equal(page.attributes.has('data-theme-switching'), true);
+
+    page.flushAnimationFrame();
+    assert.equal(page.attributes.has('data-theme-switching'), true);
+
+    page.flushAnimationFrame();
+    assert.equal(page.attributes.has('data-theme-switching'), false);
+});
+
+test('manual theme changes use view transitions unless reduced motion is preferred', () => {
+    const page = createPage('localhost');
+    let transitionCount = 0;
+    page.context.document.startViewTransition = (update) => {
+        transitionCount += 1;
+        update();
+        return { finished: Promise.resolve() };
+    };
+    vm.runInContext(themeInitSource, page.context);
+    vm.runInContext(siteSource, page.context);
+
+    vm.runInContext('toggleTheme()', page.context);
+    assert.equal(transitionCount, 1);
+    assert.equal(page.attributes.get('data-theme'), 'dark');
+
+    page.reducedMotionQuery.matches = true;
+    vm.runInContext('toggleTheme()', page.context);
+    assert.equal(transitionCount, 1);
+    assert.equal(page.attributes.get('data-theme'), 'light');
+
+    page.reducedMotionQuery.matches = false;
+    page.context.document.visibilityState = 'hidden';
+    vm.runInContext('toggleTheme()', page.context);
+    assert.equal(transitionCount, 1);
+    assert.equal(page.attributes.get('data-theme'), 'dark');
+
+    page.context.document.visibilityState = 'visible';
+    page.context.window.visualViewport.scale = 1.2;
+    vm.runInContext('toggleTheme()', page.context);
+    assert.equal(transitionCount, 1);
+    assert.equal(page.attributes.get('data-theme'), 'light');
 });
