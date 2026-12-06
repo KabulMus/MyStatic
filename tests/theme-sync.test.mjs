@@ -59,6 +59,7 @@ function createPage(hostname, cookies = new Map(), savedTheme = null) {
         location: { hostname, protocol: 'https:' },
         matchMedia: (query) => query.includes('prefers-reduced-motion') ? reducedMotionQuery : mediaQuery,
         visualViewport: { scale: 1 },
+        addEventListener: () => {},
     };
     const sessionStorage = {
         getItem: (key) => storage.get(key) ?? null,
